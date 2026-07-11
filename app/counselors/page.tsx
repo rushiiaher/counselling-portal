@@ -2,8 +2,13 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import SiteNavbar from '@/components/layout/SiteNavbar';
 import BookAppointmentModal from '@/components/shared/BookAppointmentModal';
+import FadeIn from '@/components/animations/FadeIn';
+import MotionCard from '@/components/animations/MotionCard';
+import MotionButton from '@/components/animations/MotionButton';
+import ParallaxLayer from '@/components/animations/ParallaxLayer';
 import { Building2, MapPin, Phone, Mail, Clock, Languages, CalendarDays, Search, UserRound } from 'lucide-react';
 
 type Counsellor = {
@@ -51,15 +56,17 @@ export default function CounsellorsPage() {
       <SiteNavbar onBookClick={() => setBookingOpen(true)} />
 
       {/* HERO BANNER */}
-      <section className="relative overflow-hidden">
-        <img
-          src="/con3.webp"
-          alt="Our Counsellors"
-          className="w-full h-80 object-cover object-top"
-        />
+      <section className="relative overflow-hidden h-80">
+        <ParallaxLayer className="absolute inset-0" strength={30}>
+          <img
+            src="/con3.webp"
+            alt="Our Counsellors"
+            className="w-full h-full object-cover object-top scale-110"
+          />
+        </ParallaxLayer>
         <div className="absolute inset-0 bg-[#1a3a6b]/65" />
         <div className="absolute inset-0 flex items-center">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <FadeIn className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
             <div className="flex items-center gap-2 text-blue-200 text-sm mb-4">
               <Link href="/" className="hover:text-white transition-colors">Home</Link>
               <span>/</span>
@@ -69,7 +76,7 @@ export default function CounsellorsPage() {
             <p className="text-blue-100 text-base md:text-lg max-w-2xl leading-relaxed">
               Certified, compassionate professionals here to guide you — free, confidential, and available in your language.
             </p>
-          </div>
+          </FadeIn>
         </div>
       </section>
 
@@ -146,61 +153,72 @@ export default function CounsellorsPage() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {filtered.map((counsellor) => (
-                <div key={counsellor.id} className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-gray-100 hover:border-blue-200 flex flex-col">
-                  <div className="bg-gradient-to-br from-[#1a3a6b] to-[#2563eb] p-3 text-center relative">
-                    <img
-                      src={`https://ui-avatars.com/api/?name=${encodeURIComponent(counsellor.name)}&background=1a3a6b&color=fff&size=128`}
-                      alt={counsellor.name}
-                      className="w-16 h-16 rounded-full mx-auto border-4 border-white shadow-lg"
-                    />
-                    <div className="absolute top-2 right-2 bg-green-400 text-white text-xs px-2 py-0.5 rounded-full font-medium">
-                      Available
-                    </div>
-                  </div>
-                  <div className="p-3 flex flex-col flex-1">
-                    <div className="text-center mb-2">
-                      <h3 className="font-bold text-[#1a3a6b] text-base leading-tight">{counsellor.name}</h3>
-                      <p className="text-[#2563eb] text-sm font-medium mt-0.5">{counsellor.qualification}</p>
-                      <p className="text-gray-500 text-xs mt-0.5">{counsellor.experience} Years Experience</p>
-                    </div>
-                    <div className="flex items-center justify-center gap-2 mb-2">
-                      <div className="flex gap-0.5">
-                        {Array.from({ length: 5 }).map((_, i) => (
-                          <span key={i} className={i < counsellor.rating ? 'text-yellow-400' : 'text-gray-300'}>★</span>
-                        ))}
+            <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              <AnimatePresence mode="popLayout">
+                {filtered.map((counsellor) => (
+                  <motion.div
+                    key={counsellor.id}
+                    layout
+                    initial={{ opacity: 0, scale: 0.92 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.92 }}
+                    transition={{ duration: 0.3, ease: 'easeOut' }}
+                  >
+                    <MotionCard className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-gray-100 hover:border-blue-200 flex flex-col h-full">
+                      <div className="bg-gradient-to-br from-[#1a3a6b] to-[#2563eb] p-3 text-center relative">
+                        <img
+                          src={`https://ui-avatars.com/api/?name=${encodeURIComponent(counsellor.name)}&background=1a3a6b&color=fff&size=128`}
+                          alt={counsellor.name}
+                          className="w-16 h-16 rounded-full mx-auto border-4 border-white shadow-lg"
+                        />
+                        <div className="absolute top-2 right-2 bg-green-400 text-white text-xs px-2 py-0.5 rounded-full font-medium">
+                          Available
+                        </div>
                       </div>
-                      <span className="text-xs text-gray-500">({counsellor.reviews} reviews)</span>
-                    </div>
-                    <div className="flex flex-wrap gap-1 justify-center mb-2">
-                      {counsellor.specializations.map((spec) => (
-                        <span key={spec} className="bg-blue-50 text-[#1a3a6b] text-xs px-2.5 py-1 rounded-full border border-blue-100 font-medium">
-                          {spec}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="space-y-1 text-xs text-gray-500 mb-2">
-                      <div className="flex items-center gap-2"><Languages className="w-3.5 h-3.5 flex-shrink-0 text-gray-400" /><span>{counsellor.languages.join(', ')}</span></div>
-                      <div className="flex items-center gap-2"><CalendarDays className="w-3.5 h-3.5 flex-shrink-0 text-gray-400" /><span>{counsellor.availability}</span></div>
-                    </div>
-                    <p className="text-gray-600 text-xs leading-relaxed mb-3 md:h-[52px] md:overflow-y-auto pr-1 scrollbar-thin">{counsellor.bio}</p>
-                    <div className="mt-auto">
-                      <button onClick={() => setBookingOpen(true)} className="w-full text-center bg-[#1a3a6b] text-white py-2 rounded-lg text-xs font-semibold hover:bg-[#2563eb] transition-colors">
-                        Book Appointment
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
+                      <div className="p-3 flex flex-col flex-1">
+                        <div className="text-center mb-2">
+                          <h3 className="font-bold text-[#1a3a6b] text-base leading-tight">{counsellor.name}</h3>
+                          <p className="text-[#2563eb] text-sm font-medium mt-0.5">{counsellor.qualification}</p>
+                          <p className="text-gray-500 text-xs mt-0.5">{counsellor.experience} Years Experience</p>
+                        </div>
+                        <div className="flex items-center justify-center gap-2 mb-2">
+                          <div className="flex gap-0.5">
+                            {Array.from({ length: 5 }).map((_, i) => (
+                              <span key={i} className={i < counsellor.rating ? 'text-yellow-400' : 'text-gray-300'}>★</span>
+                            ))}
+                          </div>
+                          <span className="text-xs text-gray-500">({counsellor.reviews} reviews)</span>
+                        </div>
+                        <div className="flex flex-wrap gap-1 justify-center mb-2">
+                          {counsellor.specializations.map((spec) => (
+                            <span key={spec} className="bg-blue-50 text-[#1a3a6b] text-xs px-2.5 py-1 rounded-full border border-blue-100 font-medium">
+                              {spec}
+                            </span>
+                          ))}
+                        </div>
+                        <div className="space-y-1 text-xs text-gray-500 mb-2">
+                          <div className="flex items-center gap-2"><Languages className="w-3.5 h-3.5 flex-shrink-0 text-gray-400" /><span>{counsellor.languages.join(', ')}</span></div>
+                          <div className="flex items-center gap-2"><CalendarDays className="w-3.5 h-3.5 flex-shrink-0 text-gray-400" /><span>{counsellor.availability}</span></div>
+                        </div>
+                        <p className="text-gray-600 text-xs leading-relaxed mb-3 md:h-[52px] md:overflow-y-auto pr-1 scrollbar-thin">{counsellor.bio}</p>
+                        <div className="mt-auto">
+                          <MotionButton onClick={() => setBookingOpen(true)} className="w-full text-center bg-[#1a3a6b] text-white py-2 rounded-lg text-xs font-semibold hover:bg-[#2563eb] transition-colors" lift={false}>
+                            Book Appointment
+                          </MotionButton>
+                        </div>
+                      </div>
+                    </MotionCard>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </motion.div>
           )}
         </div>
       </section>
 
       {/* JOIN AS COUNSELLOR CTA */}
       {/* FOOTER */}
-      <footer className="bg-[#1a3a6b] text-white border-t border-blue-800">
+      <FadeIn as="footer" amount={0.05} className="bg-[#1a3a6b] text-white border-t border-blue-800">
         <div className="max-w-7xl mx-auto px-4 py-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
             <div>
@@ -250,7 +268,7 @@ export default function CounsellorsPage() {
             </div>
           </div>
         </div>
-      </footer>
+      </FadeIn>
     </div>
   );
 }

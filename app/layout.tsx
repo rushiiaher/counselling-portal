@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono, Noto_Sans } from 'next/font/google'
 import { Toaster } from 'sonner'
+import { MotionConfig } from 'framer-motion'
 import './globals.css'
 import { ThemeProvider } from '@/components/providers/ThemeProvider'
 import { AuthProvider } from '@/components/providers/AuthProvider'
@@ -32,10 +33,12 @@ export default async function RootLayout({
       <body className={`${geist.variable} ${geistMono.variable} ${notoSans.variable} font-sans antialiased bg-slate-50 text-slate-900`}>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
-            <AuthProvider>
-              {children}
-              <Toaster position="top-right" richColors />
-            </AuthProvider>
+            <MotionConfig reducedMotion="user">
+              <AuthProvider>
+                {children}
+                <Toaster position="top-right" richColors />
+              </AuthProvider>
+            </MotionConfig>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

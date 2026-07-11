@@ -5,6 +5,12 @@ import { useState } from 'react';
 import SiteNavbar from '@/components/layout/SiteNavbar';
 import BookAppointmentButton from '@/components/shared/BookAppointmentButton';
 import EventRegistrationModal from '@/components/shared/EventRegistrationModal';
+import FadeIn from '@/components/animations/FadeIn';
+import { StaggerContainer, StaggerItem } from '@/components/animations/Stagger';
+import MotionCard from '@/components/animations/MotionCard';
+import MotionButton from '@/components/animations/MotionButton';
+import ParallaxLayer from '@/components/animations/ParallaxLayer';
+import AnimatedCounter from '@/components/animations/AnimatedCounter';
 import { ChevronRight, ArrowRight, Building2, MapPin, Phone, Mail, Clock } from 'lucide-react';
 
 const events = [
@@ -98,15 +104,17 @@ export default function EventsPage() {
       />
 
       {/* HERO BANNER */}
-      <section className="relative overflow-hidden">
-        <img
-          src="/events.jpg"
-          alt="Events & Workshops"
-          className="w-full h-80 object-cover object-center"
-        />
+      <section className="relative overflow-hidden h-80">
+        <ParallaxLayer className="absolute inset-0" strength={30}>
+          <img
+            src="/events.jpg"
+            alt="Events & Workshops"
+            className="w-full h-full object-cover object-center scale-110"
+          />
+        </ParallaxLayer>
         <div className="absolute inset-0 bg-[#1a3a6b]/65" />
         <div className="absolute inset-0 flex items-center">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <FadeIn className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
             <div className="flex items-center gap-2 text-blue-200 text-sm mb-4">
               <Link href="/" className="hover:text-white transition-colors">Home</Link>
               <span>/</span>
@@ -116,14 +124,14 @@ export default function EventsPage() {
             <p className="text-blue-100 text-base md:text-lg max-w-2xl leading-relaxed">
               Free workshops, seminars, and community programs — open to all district residents.
             </p>
-          </div>
+          </FadeIn>
         </div>
       </section>
 
       {/* STATS STRIP */}
       <section className="bg-white border-b border-gray-200 py-5 px-4 shadow-sm">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <StaggerContainer className="grid grid-cols-2 md:grid-cols-4 gap-3" staggerDelay={0.1}>
             {[
               {
                 value: '6',
@@ -166,33 +174,36 @@ export default function EventsPage() {
                 icon: <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 010 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 010-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375z" /></svg>,
               },
             ].map((item) => (
-              <div key={item.label} className={`flex items-center gap-3 ${item.cardBg} rounded-xl px-4 py-3 border`}>
+              <StaggerItem key={item.label} className={`flex items-center gap-3 ${item.cardBg} rounded-xl px-4 py-3 border`}>
                 <div className={`${item.iconBg} ${item.iconColor} p-2 rounded-lg shrink-0`}>
                   {item.icon}
                 </div>
                 <div>
-                  <p className={`${item.valueColor} font-bold text-base lg:text-lg leading-none`}>{item.value}</p>
+                  <p className={`${item.valueColor} font-bold text-base lg:text-lg leading-none`}>
+                    <AnimatedCounter value={item.value} />
+                  </p>
                   <p className={`${item.labelColor} text-[11px] sm:text-xs mt-1 leading-tight`}>{item.label}</p>
                 </div>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
       {/* UPCOMING EVENTS */}
       <section className="bg-gray-50 pt-10 pb-16 px-4">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-14">
+          <FadeIn className="text-center mb-14">
             <span className="text-[#c07a2a] font-semibold text-xs uppercase tracking-widest">Don&apos;t Miss Out</span>
             <div className="text-center">
               <h2 className="inline-block bg-[#424242] text-white text-base md:text-lg lg:text-xl font-bold uppercase tracking-wide mt-2 mb-3 px-6 py-2.5 rounded-lg shadow-md border-b-4 border-[#c07a2a]" style={{ fontFamily: "'Noto Sans', sans-serif" }}>Upcoming <em className="italic">Events</em></h2>
             </div>
             <p className="text-gray-600 max-w-2xl mx-auto">Register early to secure your spot. All events are conducted by certified professionals and are completely free of charge.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          </FadeIn>
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {events.map((event) => (
-              <div key={event.title} className="bg-white rounded-xl shadow-sm hover:shadow-lg transition-all border border-gray-100 overflow-hidden flex flex-col">
+              <StaggerItem key={event.title}>
+              <MotionCard className="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow border border-gray-100 overflow-hidden flex flex-col h-full">
                 <div className="bg-[#1a3a6b] p-4 flex items-center gap-4">
                   <div className="text-center bg-white rounded-lg p-3 min-w-[64px]">
                     <div className="text-[#1a3a6b] font-bold text-2xl leading-none">{event.day}</div>
@@ -224,16 +235,18 @@ export default function EventsPage() {
                       <span>{event.seats}</span>
                     </div>
                   </div>
-                  <button
+                  <MotionButton
                     onClick={() => setSelectedEvent(event)}
                     className="w-full bg-[#1a3a6b] text-white py-2.5 rounded-lg text-sm font-semibold hover:bg-[#2563eb] transition-colors"
+                    lift={false}
                   >
                     Register Now →
-                  </button>
+                  </MotionButton>
                 </div>
-              </div>
+              </MotionCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
@@ -242,35 +255,39 @@ export default function EventsPage() {
       {/* PAST EVENTS */}
       <section className="bg-[#f7f8fa] pt-10 pb-16 px-4">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-14">
+          <FadeIn className="text-center mb-14">
             <span className="text-[#c07a2a] font-semibold text-xs uppercase tracking-widest">Our Track Record</span>
             <div className="text-center">
               <h2 className="inline-block bg-[#424242] text-white text-base md:text-lg lg:text-xl font-bold uppercase tracking-wide mt-2 mb-3 px-6 py-2.5 rounded-lg shadow-md border-b-4 border-[#c07a2a]" style={{ fontFamily: "'Noto Sans', sans-serif" }}>Past <em className="italic">Events</em></h2>
             </div>
             <p className="text-gray-600 max-w-2xl mx-auto">A glimpse of the impactful events we have organized to serve our community.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          </FadeIn>
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {pastEvents.map((event) => (
-              <div key={event.title} className={`flex items-center gap-4 p-5 bg-white rounded-xl ${event.accent} hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300`}>
-                <div className={`w-12 h-12 ${event.iconBg} rounded-xl flex items-center justify-center shrink-0`}>
-                  <svg className={`w-6 h-6 ${event.iconColor}`} fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-bold text-[#1a3a6b] text-sm mb-1">{event.title}</h3>
-                  <p className="text-gray-500 text-xs">{event.date}</p>
-                </div>
-                <div className="text-right shrink-0">
-                  <div className={`${event.statColor} font-bold text-sm`}>{event.participants}</div>
-                  <div className="text-gray-400 text-xs">Participants</div>
-                </div>
-              </div>
+              <StaggerItem key={event.title}>
+                <MotionCard className={`flex items-center gap-4 p-5 bg-white rounded-xl ${event.accent} hover:shadow-lg transition-shadow duration-300`}>
+                  <div className={`w-12 h-12 ${event.iconBg} rounded-xl flex items-center justify-center shrink-0`}>
+                    <svg className={`w-6 h-6 ${event.iconColor}`} fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="font-bold text-[#1a3a6b] text-sm mb-1">{event.title}</h3>
+                    <p className="text-gray-500 text-xs">{event.date}</p>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <div className={`${event.statColor} font-bold text-sm`}>
+                      <AnimatedCounter value={event.participants} />
+                    </div>
+                    <div className="text-gray-400 text-xs">Participants</div>
+                  </div>
+                </MotionCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-[#1a3a6b] text-white border-t border-blue-800">
+      <FadeIn as="footer" amount={0.05} className="bg-[#1a3a6b] text-white border-t border-blue-800">
         <div className="max-w-7xl mx-auto px-4 py-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
             <div>
@@ -322,7 +339,7 @@ export default function EventsPage() {
             </div>
           </div>
         </div>
-      </footer>
+      </FadeIn>
     </div>
   );
 }

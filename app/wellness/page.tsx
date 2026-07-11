@@ -2,7 +2,11 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import SiteNavbar from '@/components/layout/SiteNavbar';
+import FadeIn from '@/components/animations/FadeIn';
+import MotionCard from '@/components/animations/MotionCard';
+import ParallaxLayer from '@/components/animations/ParallaxLayer';
 import { ChevronRight, Building2, MapPin, Phone, Mail, Clock } from 'lucide-react';
 
 const FILTERS = ['All Resources', 'Mental Health', 'Stress & Anxiety', 'Career', 'Trauma & Healing', 'Study Skills', 'Guided Meditations'];
@@ -143,15 +147,17 @@ export default function WellnessHubPage() {
       <SiteNavbar />
 
       {/* HERO BANNER */}
-      <section className="relative overflow-hidden">
-        <img
-          src="/well.jpg"
-          alt="Wellness Hub"
-          className="w-full h-80 object-cover object-center"
-        />
+      <section className="relative overflow-hidden h-80">
+        <ParallaxLayer className="absolute inset-0" strength={30}>
+          <img
+            src="/well.jpg"
+            alt="Wellness Hub"
+            className="w-full h-full object-cover object-center scale-110"
+          />
+        </ParallaxLayer>
         <div className="absolute inset-0 bg-[#1a3a6b]/65" />
         <div className="absolute inset-0 flex items-center">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <FadeIn className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
             <div className="flex items-center gap-2 text-blue-200 text-sm mb-4">
               <Link href="/" className="hover:text-white transition-colors">Home</Link>
               <span>/</span>
@@ -161,7 +167,7 @@ export default function WellnessHubPage() {
             <p className="text-blue-100 text-base md:text-lg max-w-2xl leading-relaxed">
               Articles, videos, exercises and guides for mental health, career and personal growth.
             </p>
-          </div>
+          </FadeIn>
         </div>
       </section>
 
@@ -169,17 +175,26 @@ export default function WellnessHubPage() {
       <section className="px-6 py-5 border-b border-orange-100 sticky top-0 z-30" style={{ background: 'linear-gradient(to bottom, #fff5e6, #ffffff, #eaf6ea)' }}>
         <div className="max-w-5xl mx-auto flex flex-wrap gap-2">
           {FILTERS.map((f) => (
-            <button
+            <motion.button
               key={f}
               onClick={() => setActiveFilter(f)}
-              className={`px-3 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-150 ${
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className={`relative px-3 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors duration-150 ${
                 activeFilter === f
-                  ? 'bg-[#1a2e4a] text-white'
+                  ? 'text-white'
                   : 'bg-white border border-gray-200 text-gray-600 hover:border-gray-400'
               }`}
             >
+              {activeFilter === f && (
+                <motion.span
+                  layoutId="wellness-active-filter"
+                  className="absolute inset-0 bg-[#1a2e4a] rounded-full -z-10"
+                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                />
+              )}
               {f}
-            </button>
+            </motion.button>
           ))}
         </div>
       </section>
@@ -187,26 +202,34 @@ export default function WellnessHubPage() {
       {/* RESOURCE GRID */}
       <section className="py-10 px-6" style={{ background: 'linear-gradient(to bottom, #fff5e6, #ffffff, #eaf6ea)' }}>
         <div className="max-w-5xl mx-auto">
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+          <motion.div layout className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+            <AnimatePresence mode="popLayout">
             {filtered.map((r) => (
-              <div
+              <motion.div
                 key={r.id}
-                className="group bg-white border border-gray-100 rounded-xl sm:rounded-2xl overflow-hidden hover:shadow-md transition-shadow duration-200 flex flex-col cursor-pointer"
+                layout
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ duration: 0.3, ease: 'easeOut' }}
+              >
+              <MotionCard
+                className="group bg-white border border-gray-100 rounded-xl sm:rounded-2xl overflow-hidden hover:shadow-md transition-shadow duration-200 flex flex-col cursor-pointer h-full"
               >
                 {/* Thumbnail */}
                 <div className={`relative ${r.thumbBg} h-28 sm:h-44 flex items-center justify-center overflow-hidden`}>
                   {r.id === 1 ? (
-                    <img src="/stress.png" alt={r.title} className="w-full h-full object-cover object-[30%]" />
+                    <img src="/stress.png" alt={r.title} className="w-full h-full object-cover object-[30%] group-hover:scale-105 transition-transform duration-500" />
                   ) : r.id === 2 ? (
-                    <img src="/trauma.png" alt={r.title} className="w-full h-full object-cover object-[30%]" />
+                    <img src="/trauma.png" alt={r.title} className="w-full h-full object-cover object-[30%] group-hover:scale-105 transition-transform duration-500" />
                   ) : r.id === 3 ? (
-                    <img src="/career1.png" alt={r.title} className="w-full h-full object-cover object-[30%]" />
+                    <img src="/career1.png" alt={r.title} className="w-full h-full object-cover object-[30%] group-hover:scale-105 transition-transform duration-500" />
                   ) : r.id === 4 ? (
-                    <img src="/meditation.png" alt={r.title} className="w-full h-full object-cover object-center" />
+                    <img src="/meditation.png" alt={r.title} className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
                   ) : r.id === 5 ? (
-                    <img src="/study.png" alt={r.title} className="w-full h-full object-cover object-center" />
+                    <img src="/study.png" alt={r.title} className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
                   ) : (
-                    <img src="/mental health.png" alt={r.title} className="w-full h-full object-cover object-[30%]" />
+                    <img src="/mental health.png" alt={r.title} className="w-full h-full object-cover object-[30%] group-hover:scale-105 transition-transform duration-500" />
                   )}
                 </div>
 
@@ -220,9 +243,11 @@ export default function WellnessHubPage() {
                   </h3>
                   <p className="text-gray-500 text-[10px] sm:text-xs leading-relaxed hidden sm:block">{r.desc}</p>
                 </div>
-              </div>
+              </MotionCard>
+              </motion.div>
             ))}
-          </div>
+            </AnimatePresence>
+          </motion.div>
 
           {filtered.length === 0 && (
             <div className="text-center py-20 text-gray-400 text-sm">
@@ -233,7 +258,7 @@ export default function WellnessHubPage() {
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-[#1a3a6b] text-white border-t border-blue-800">
+      <FadeIn as="footer" amount={0.05} className="bg-[#1a3a6b] text-white border-t border-blue-800">
         <div className="max-w-7xl mx-auto px-4 py-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
             <div>
@@ -285,7 +310,7 @@ export default function WellnessHubPage() {
             </div>
           </div>
         </div>
-      </footer>
+      </FadeIn>
 
     </div>
   );

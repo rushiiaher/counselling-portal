@@ -2,9 +2,14 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import HeroCarousel from '@/components/home/HeroCarousel';
 import SiteNavbar from '@/components/layout/SiteNavbar';
 import BookAppointmentModal from '@/components/shared/BookAppointmentModal';
+import FadeIn from '@/components/animations/FadeIn';
+import { StaggerContainer, StaggerItem } from '@/components/animations/Stagger';
+import MotionCard from '@/components/animations/MotionCard';
+import MotionButton from '@/components/animations/MotionButton';
 import { ArrowRight, Building2, ShieldCheck, Pause, Play, MapPin, Phone, Mail, Clock } from 'lucide-react';
 
 export default function HomePage() {
@@ -25,7 +30,7 @@ export default function HomePage() {
       <section className="bg-[#f7f8fa] py-10 md:py-20 px-4">
         <div className="max-w-7xl mx-auto">
           {/* Header row */}
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-10 gap-3 gov-fade-up">
+          <FadeIn className="flex flex-col md:flex-row md:items-end md:justify-between mb-10 gap-3">
             <div>
               <span className="text-[#c07a2a] font-semibold text-xs uppercase tracking-widest">What We Offer</span>
               <h2 className="bg-[#424242] text-white text-base md:text-lg lg:text-xl font-bold uppercase tracking-wide mt-1.5 leading-tight px-6 py-2.5 rounded-lg shadow-md border-b-4 border-[#c07a2a]" style={{ fontFamily: "'Noto Sans', sans-serif" }}>
@@ -39,10 +44,10 @@ export default function HomePage() {
             <Link href="/services" className="text-[#1a2e4a] text-sm font-medium hover:underline flex items-center gap-1 self-start md:self-auto whitespace-nowrap">
               View all services <ArrowRight className="w-4 h-4" />
             </Link>
-          </div>
+          </FadeIn>
 
           {/* Cards grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 gov-stagger-child">
+          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               {
                 icon: (
@@ -119,9 +124,10 @@ export default function HomePage() {
                 ],
               },
             ].map((service) => (
-              <div
+              <StaggerItem
                 key={service.title}
                 className="group relative h-64 cursor-pointer"
+                as="div"
                 style={{ perspective: '1000px' }}
                 onTouchStart={() => setFlippedCard(flippedCard === service.title ? null : service.title)}
               >
@@ -165,9 +171,9 @@ export default function HomePage() {
                   </div>
 
                 </div>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
@@ -177,7 +183,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
 
             {/* LEFT */}
-            <div className="gov-slide-left">
+            <FadeIn direction="left">
               <span className="text-[#c07a2a] font-semibold text-xs uppercase tracking-widest">About Us</span>
               <h2 className="inline-block bg-[#424242] text-white text-base md:text-lg lg:text-xl font-bold uppercase tracking-wide mt-2 mb-4 px-6 py-2.5 rounded-lg shadow-md border-b-4 border-[#c07a2a]" style={{ fontFamily: "'Noto Sans', sans-serif" }}>
                 Dedicated to Empowering <em className="italic">Every Individual</em>
@@ -187,7 +193,7 @@ export default function HomePage() {
               </p>
 
               {/* Mission / Vision / Objectives — colored cards */}
-              <div className="space-y-3 mb-6">
+              <StaggerContainer className="space-y-3 mb-6" staggerDelay={0.1}>
                 {[
                   {
                     label: 'Mission',
@@ -222,23 +228,23 @@ export default function HomePage() {
                     desc: 'Compassion, integrity, inclusivity, and respect for every individual we serve across the district.',
                   },
                 ].map((item) => (
-                  <div key={item.label} className={`flex gap-4 items-start ${item.cardBg} rounded-xl p-4 border-l-4 ${item.accent}`}>
+                  <StaggerItem key={item.label} className={`flex gap-4 items-start ${item.cardBg} rounded-xl p-4 border-l-4 ${item.accent}`}>
                     <div className="flex-shrink-0 mt-0.5">
                       <span className={`text-[10px] font-bold uppercase tracking-widest ${item.labelColor}`}>{item.label}</span>
                     </div>
                     <p className={`${item.textColor} text-sm leading-relaxed`}>{item.desc}</p>
-                  </div>
+                  </StaggerItem>
                 ))}
-              </div>
+              </StaggerContainer>
 
-            </div>
+            </FadeIn>
 
             {/* RIGHT — Why Choose Us — image style */}
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 md:p-7 gov-slide-right">
+            <FadeIn direction="right" className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 md:p-7">
               <h3 className="text-2xl font-bold text-[#1a2e4a] mb-1">Why Choose Us</h3>
               <p className="text-gray-500 text-sm mb-6">What sets our counselling center apart.</p>
 
-              <div className="space-y-2">
+              <StaggerContainer className="space-y-2" staggerDelay={0.06}>
                 {[
                   'Government-certified & accredited counsellors',
                   'Free services for all district residents',
@@ -249,17 +255,17 @@ export default function HomePage() {
                   'Evidence-based counselling approaches',
                   'Follow-up support and progress tracking',
                 ].map((point) => (
-                  <div key={point} className="flex items-stretch gap-0">
+                  <StaggerItem key={point} className="flex items-stretch gap-0">
                     {/* Orange left border bar */}
                     <div className="w-1 bg-[#c07a2a] rounded-full mr-4 flex-shrink-0" />
                     {/* Row */}
                     <div className="flex-1 bg-[#eef4fb] rounded-lg px-4 py-3">
                       <span className="text-[#1a2e4a] text-sm">{point}</span>
                     </div>
-                  </div>
+                  </StaggerItem>
                 ))}
-              </div>
-            </div>
+              </StaggerContainer>
+            </FadeIn>
 
           </div>
         </div>
@@ -268,51 +274,53 @@ export default function HomePage() {
       {/* COUNSELLORS SECTION */}
       <section className="bg-gradient-to-b from-[#fff5e6] via-white to-[#eaf6ea] pt-0 pb-16 px-4">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-14 gov-fade-up">
+          <FadeIn className="text-center mb-14">
             <div className="text-left">
               <span className="text-[#c07a2a] font-semibold text-xs uppercase tracking-widest">Meet Our Team</span>
               <h2 className="block w-fit bg-[#424242] text-white text-base md:text-lg lg:text-xl font-bold uppercase tracking-wide mt-2 mb-4 px-6 py-2.5 rounded-lg shadow-md border-b-4 border-[#c07a2a]" style={{ fontFamily: "'Noto Sans', sans-serif" }}>Our Expert <em className="italic">Counsellors</em></h2>
             </div>
             <p className="text-gray-600 max-w-2xl mx-auto">Our team of certified professionals brings years of experience and compassion to every counselling session.</p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 gov-stagger-child">
+          </FadeIn>
+          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               { name: 'Dr. Aamir Wani', qual: 'Ph.D. Psychology', spec: 'Career & Mental Wellness', exp: '15 Years', district: 'Srinagar' },
               { name: 'Mr. Tariq Ahmed Lone', qual: 'M.A. Counselling', spec: 'Youth & Family Guidance', exp: '10 Years', district: 'Baramulla' },
               { name: 'Dr. Nighat Bhat', qual: 'Ph.D. Education', spec: 'Educational Guidance', exp: '18 Years', district: 'Anantnag' },
               { name: 'Ms. Iqra Mir', qual: 'M.Sc. Psychology', spec: 'Personal Counselling', exp: '8 Years', district: 'Budgam' },
             ].map((counsellor) => (
-              <div key={counsellor.name} className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all border border-gray-100 text-center">
-                <div className="bg-gradient-to-br from-[#1a3a6b] to-[#2563eb] p-6">
-                  <img
-                    src={`https://ui-avatars.com/api/?name=${encodeURIComponent(counsellor.name)}&background=1a3a6b&color=fff&size=128`}
-                    alt={counsellor.name}
-                    className="w-20 h-20 sm:w-24 sm:h-24 rounded-full mx-auto border-4 border-white shadow-lg"
-                  />
-                </div>
-                <div className="p-5">
-                  <h3 className="font-bold text-[#1a3a6b] text-lg mb-1">{counsellor.name}</h3>
-                  <p className="text-[#2563eb] text-sm font-medium mb-1">{counsellor.qual}</p>
-                  <p className="text-gray-500 text-xs mb-1">{counsellor.spec}</p>
-                  <p className="text-gray-400 text-xs mb-1">{counsellor.exp} Experience</p>
-                  <p className="text-gray-400 text-xs mb-4">District: {counsellor.district}</p>
-                  <Link href="/counselors" className="block w-full bg-[#1a3a6b] text-white py-2 rounded-lg text-sm font-medium hover:bg-[#2563eb] transition-colors">
-                    View Profile
-                  </Link>
-                </div>
-              </div>
+              <StaggerItem key={counsellor.name}>
+                <MotionCard className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow border border-gray-100 text-center">
+                  <div className="bg-gradient-to-br from-[#1a3a6b] to-[#2563eb] p-6">
+                    <img
+                      src={`https://ui-avatars.com/api/?name=${encodeURIComponent(counsellor.name)}&background=1a3a6b&color=fff&size=128`}
+                      alt={counsellor.name}
+                      className="w-20 h-20 sm:w-24 sm:h-24 rounded-full mx-auto border-4 border-white shadow-lg"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <h3 className="font-bold text-[#1a3a6b] text-lg mb-1">{counsellor.name}</h3>
+                    <p className="text-[#2563eb] text-sm font-medium mb-1">{counsellor.qual}</p>
+                    <p className="text-gray-500 text-xs mb-1">{counsellor.spec}</p>
+                    <p className="text-gray-400 text-xs mb-1">{counsellor.exp} Experience</p>
+                    <p className="text-gray-400 text-xs mb-4">District: {counsellor.district}</p>
+                    <Link href="/counselors" className="block w-full bg-[#1a3a6b] text-white py-2 rounded-lg text-sm font-medium hover:bg-[#2563eb] transition-colors">
+                      View Profile
+                    </Link>
+                  </div>
+                </MotionCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
           <div className="text-center mt-10">
-            <Link href="/counselors" className="inline-flex items-center gap-2 bg-[#1a3a6b] text-white px-8 py-3 rounded-lg font-semibold hover:bg-[#2563eb] transition-colors">
+            <MotionButton href="/counselors" className="inline-flex items-center gap-2 bg-[#1a3a6b] text-white px-8 py-3 rounded-lg font-semibold hover:bg-[#2563eb] transition-colors">
               View All Counsellors <ArrowRight className="w-4 h-4" />
-            </Link>
+            </MotionButton>
           </div>
         </div>
       </section>
 
       {/* EXPLORE COUNSELLING BANNER */}
-      <section className="bg-[#f7f8fa] py-6 px-4">
+      <FadeIn as="section" className="bg-[#f7f8fa] py-6 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="relative bg-[#2160c4] rounded-2xl overflow-hidden px-5 md:px-12 py-5 flex flex-row items-center justify-between gap-3 shadow-xl min-h-32.5">
             {/* Decorative circles */}
@@ -327,25 +335,29 @@ export default function HomePage() {
               <p className="text-blue-100 text-xs sm:text-sm mb-3 sm:mb-4 max-w-md">
                 Connect with certified counsellors, take free self-assessments, and get expert guidance for career, education &amp; mental wellness.
               </p>
-              <button
+              <MotionButton
                 onClick={() => setModalOpen(true)}
                 className="flex items-center gap-2 bg-[#f5c842] text-[#1a3a6b] font-bold px-3 sm:px-5 py-1.5 sm:py-2 rounded-lg hover:bg-[#e6b800] transition-colors text-xs sm:text-sm shadow"
               >
                 <span className="text-base">+</span> Start Your Counselling
-              </button>
+              </MotionButton>
             </div>
 
             {/* RIGHT — earth image */}
-            <div className="relative z-10 shrink-0 self-end">
+            <motion.div
+              className="relative z-10 shrink-0 self-end"
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+            >
               <img
                 src="/earth.png"
                 alt="Explore Counselling"
                 className="h-20 sm:h-32 md:h-36 object-contain drop-shadow-2xl"
               />
-            </div>
+            </motion.div>
           </div>
         </div>
-      </section>
+      </FadeIn>
 
       {/* EVENTS SECTION */}
       <section className="py-16 px-4 relative overflow-hidden" style={{
@@ -356,7 +368,7 @@ export default function HomePage() {
         <div className="max-w-4xl mx-auto">
 
           {/* Header */}
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-8 gap-2">
+          <FadeIn className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-8 gap-2">
             <div>
               <span className="text-[#c07a2a] font-semibold text-xs uppercase tracking-widest">Upcoming</span>
               <h2 className="bg-[#424242] text-white text-base md:text-lg lg:text-xl font-bold uppercase tracking-wide mt-1 mb-1 leading-tight px-6 py-2.5 rounded-lg shadow-md border-b-4 border-[#c07a2a]" style={{ fontFamily: "'Noto Sans', sans-serif" }}>
@@ -366,10 +378,10 @@ export default function HomePage() {
             <Link href="/events" className="text-[#1a2e4a] text-sm font-medium hover:underline flex items-center gap-1 whitespace-nowrap sm:mb-2 self-start sm:self-auto">
               See all events <ArrowRight className="w-4 h-4" />
             </Link>
-          </div>
+          </FadeIn>
 
           {/* Event rows */}
-          <div className="flex flex-col gap-3">
+          <StaggerContainer className="flex flex-col gap-3" staggerDelay={0.1}>
             {[
               {
                 day: '28', month: 'MAY',
@@ -408,7 +420,7 @@ export default function HomePage() {
                 registerStyle: 'border border-blue-400 text-blue-700 hover:bg-blue-100',
               },
             ].map((event) => (
-              <div
+              <StaggerItem
                 key={event.title}
                 className={`group flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 border rounded-2xl px-4 sm:px-5 py-4 shadow-sm hover:shadow-md transition-all duration-200 ${event.cardBg}`}
               >
@@ -449,9 +461,9 @@ export default function HomePage() {
                 >
                   Register <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
 
         </div>
       </section>
@@ -461,7 +473,7 @@ export default function HomePage() {
         <div className="max-w-5xl mx-auto">
 
           {/* Header */}
-          <div className="text-center mb-12">
+          <FadeIn className="text-center mb-12">
             <span className="text-[#c07a2a] font-semibold text-xs uppercase tracking-widest">Student Voices</span>
             <div className="text-center">
               <h2 className="inline-block bg-[#424242] text-white text-base md:text-lg lg:text-xl font-bold uppercase tracking-wide mt-2 mb-3 px-6 py-2.5 rounded-lg shadow-md border-b-4 border-[#c07a2a]" style={{ fontFamily: "'Noto Sans', sans-serif" }}>
@@ -472,10 +484,10 @@ export default function HomePage() {
             <p className="text-gray-600 max-w-2xl mx-auto leading-relaxed text-sm">
               Hear from the students and families we've helped on their journey toward healing, growth, and success.
             </p>
-          </div>
+          </FadeIn>
 
           {/* Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
               {
                 text: '"I didn\'t want anyone to know I was getting help. The anonymous booking option made all the difference — I finally talked to someone."',
@@ -502,10 +514,10 @@ export default function HomePage() {
                 rating: 5,
               },
             ].map((t) => (
-              <div
-                key={t.name}
-                className="bg-white rounded-2xl p-6 border-2 border-[#1a3a6b] shadow-sm hover:shadow-md transition-shadow duration-200 flex flex-col gap-4"
-              >
+              <StaggerItem key={t.name}>
+                <MotionCard
+                  className="bg-white rounded-2xl p-6 border-2 border-[#1a3a6b] shadow-sm hover:shadow-md transition-shadow duration-200 flex flex-col gap-4 h-full"
+                >
                 {/* Stars */}
                 <div className="flex gap-0.5">
                   {Array.from({ length: t.rating }).map((_, i) => (
@@ -526,9 +538,10 @@ export default function HomePage() {
                     <p className="text-gray-400 text-xs">{t.role}</p>
                   </div>
                 </div>
-              </div>
+                </MotionCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
 
         </div>
       </section>
@@ -537,7 +550,7 @@ export default function HomePage() {
       <section className="bg-[#f7f8fa] py-10 md:py-20 px-4">
         <div className="max-w-4xl mx-auto">
           {/* Header — centered */}
-          <div className="text-center mb-8 md:mb-14">
+          <FadeIn className="text-center mb-8 md:mb-14">
             <span className="text-[#c07a2a] font-semibold text-xs uppercase tracking-widest">Simple Process</span>
             <div className="text-center">
               <h2 className="inline-block bg-[#424242] text-white text-base md:text-lg lg:text-xl font-bold uppercase tracking-wide mt-3 mb-3 px-6 py-2.5 rounded-lg shadow-md border-b-4 border-[#c07a2a]">
@@ -547,16 +560,16 @@ export default function HomePage() {
             <p className="text-gray-500 text-sm md:text-base">
               No complicated forms, no long waits. Start your wellness journey today.
             </p>
-          </div>
+          </FadeIn>
 
           {/* Steps — horizontal card on mobile */}
-          <div className="flex flex-col gap-4 md:hidden">
+          <StaggerContainer className="flex flex-col gap-4 md:hidden">
             {[
               { n: '1', title: 'Choose Your Service', desc: 'Pick from career, mental health, academic, group therapy or family counselling — in-person or online.' },
               { n: '2', title: 'Pick a Counsellor & Slot', desc: 'Browse certified counsellors by specialty and language, then select an available time slot.' },
               { n: '3', title: 'Attend Your Session', desc: 'Visit our center or join via video call. Free, confidential, and conducted by certified professionals.' },
             ].map((step) => (
-              <div key={step.n} className="flex items-start gap-4 bg-white rounded-2xl px-5 py-4 shadow-sm border border-[#c07a2a]/10">
+              <StaggerItem key={step.n} className="flex items-start gap-4 bg-white rounded-2xl px-5 py-4 shadow-sm border border-[#c07a2a]/10">
                 <div className="w-10 h-10 rounded-full bg-[#fdecd6] flex items-center justify-center shrink-0">
                   <span className="text-[#c07a2a] font-bold text-lg">{step.n}</span>
                 </div>
@@ -564,13 +577,13 @@ export default function HomePage() {
                   <h3 className="font-bold text-[#1a3a6b] text-sm mb-1">{step.title}</h3>
                   <p className="text-gray-500 text-xs leading-relaxed">{step.desc}</p>
                 </div>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
 
           {/* Desktop layout — centered columns */}
           <div className="hidden md:block">
-            <div className="relative flex flex-row items-start justify-between">
+            <StaggerContainer className="relative flex flex-row items-start justify-between" staggerDelay={0.15}>
               {/* Dotted connector line */}
               <div
                 className="absolute top-9.5 left-[calc(16.67%+24px)] right-[calc(16.67%+24px)] border-t-2 border-dashed border-[#c07a2a]/40"
@@ -581,21 +594,21 @@ export default function HomePage() {
                 { n: '2', title: 'Pick a Counsellor & Slot', desc: 'Browse certified counsellors by specialty, language (Kashmiri/Urdu/Hindi/English), and select an available time slot.' },
                 { n: '3', title: 'Attend Your Session', desc: 'Visit our center or join via video call. All sessions are completely free, confidential, and conducted by certified professionals.' },
               ].map((step) => (
-                <div key={step.n} className="flex-1 flex flex-col items-center px-4 relative z-10 text-center">
+                <StaggerItem key={step.n} className="flex-1 flex flex-col items-center px-4 relative z-10 text-center">
                   <div className="w-18 h-18 rounded-full bg-[#fdecd6] flex items-center justify-center mb-6 shadow-sm">
                     <span className="text-[#c07a2a] font-bold text-2xl">{step.n}</span>
                   </div>
                   <h3 className="font-bold text-[#1a3a6b] text-base mb-3">{step.title}</h3>
                   <p className="text-gray-500 text-sm leading-relaxed max-w-55 mx-auto">{step.desc}</p>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           </div>
         </div>
       </section>
 
       {/* GOVERNMENT LOGOS / PARTNER PORTALS SECTION */}
-      <section className="bg-[#eef0f7] pt-8 pb-4 px-4 overflow-hidden">
+      <FadeIn as="section" className="bg-[#eef0f7] pt-8 pb-4 px-4 overflow-hidden">
         <div className="max-w-7xl mx-auto relative">
           <div className="overflow-hidden">
             <div
@@ -672,18 +685,19 @@ export default function HomePage() {
               ))}
             </div>
           </div>
-          <button
+          <MotionButton
             onClick={() => setLogosPaused((p) => !p)}
             aria-label={logosPaused ? 'Play logo scroll' : 'Pause logo scroll'}
             className="mt-3 ml-1 w-8 h-8 flex items-center justify-center rounded-full bg-white shadow-md text-[#1a3a6b] hover:bg-gray-100 transition-colors"
+            lift={false}
           >
             {logosPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
-          </button>
+          </MotionButton>
         </div>
-      </section>
+      </FadeIn>
 
       {/* FOOTER */}
-      <footer className="bg-[#1a3a6b] text-white border-t border-blue-800">
+      <FadeIn as="footer" amount={0.05} className="bg-[#1a3a6b] text-white border-t border-blue-800">
         <div className="max-w-7xl mx-auto px-4 py-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
             <div>
@@ -735,7 +749,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-      </footer>
+      </FadeIn>
     </div>
   );
 }

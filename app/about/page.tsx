@@ -1,5 +1,10 @@
 import Link from 'next/link';
 import SiteNavbar from '@/components/layout/SiteNavbar';
+import FadeIn from '@/components/animations/FadeIn';
+import { StaggerContainer, StaggerItem } from '@/components/animations/Stagger';
+import MotionCard from '@/components/animations/MotionCard';
+import MotionButton from '@/components/animations/MotionButton';
+import ParallaxLayer from '@/components/animations/ParallaxLayer';
 import {
   Building2,
   MapPin,
@@ -39,15 +44,17 @@ export default function AboutPage() {
       <SiteNavbar />
 
       {/* HERO BANNER */}
-      <section className="relative overflow-hidden">
-        <img
-          src="/about.webp"
-          alt="About Us"
-          className="w-full h-80 object-cover object-center"
-        />
+      <section className="relative overflow-hidden h-80">
+        <ParallaxLayer className="absolute inset-0" strength={30}>
+          <img
+            src="/about.webp"
+            alt="About Us"
+            className="w-full h-full object-cover object-center scale-110"
+          />
+        </ParallaxLayer>
         <div className="absolute inset-0 bg-[#1a3a6b]/65" />
         <div className="absolute inset-0 flex items-center">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <FadeIn className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
             <div className="flex items-center gap-2 text-blue-200 text-sm mb-4">
               <Link href="/" className="hover:text-white transition-colors">Home</Link>
               <span>/</span>
@@ -57,20 +64,22 @@ export default function AboutPage() {
             <p className="text-blue-100 text-base md:text-lg max-w-2xl leading-relaxed">
               Empowering students, connecting institutions, and building a brighter future for the youth of Anantnag.
             </p>
-          </div>
+          </FadeIn>
         </div>
       </section>
 
       {/* INTRODUCTION */}
       <section className="py-14 px-4" style={{ background: 'linear-gradient(to bottom, #fff5e6, #ffffff, #eaf6ea)' }}>
         <div className="max-w-5xl mx-auto">
-          <span className="text-[#c07a2a] font-semibold text-xs uppercase tracking-widest">Who We Are</span>
-          <div className="text-left">
-            <h2 className="block w-fit bg-[#424242] text-white text-base md:text-lg lg:text-xl font-bold uppercase tracking-wide mt-2 mb-8 px-6 py-2.5 rounded-lg shadow-md border-b-4 border-[#c07a2a]" style={{ fontFamily: "'Noto Sans', sans-serif" }}>Introduction</h2>
-          </div>
+          <FadeIn>
+            <span className="text-[#c07a2a] font-semibold text-xs uppercase tracking-widest">Who We Are</span>
+            <div className="text-left">
+              <h2 className="block w-fit bg-[#424242] text-white text-base md:text-lg lg:text-xl font-bold uppercase tracking-wide mt-2 mb-8 px-6 py-2.5 rounded-lg shadow-md border-b-4 border-[#c07a2a]" style={{ fontFamily: "'Noto Sans', sans-serif" }}>Introduction</h2>
+            </div>
+          </FadeIn>
 
           <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-8 items-start">
-            <div className="space-y-5">
+            <FadeIn direction="left" className="space-y-5">
               <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
                 Under the District Administration of Anantnag, we have established a <strong className="text-[#1a2e4a]">Counselling and Youth Development Center</strong> to support students in areas such as mental well-being, career guidance, and overall development.
               </p>
@@ -80,9 +89,9 @@ export default function AboutPage() {
               <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
                 Through this portal, students can access free counselling services, explore career guidance, book appointments, attend events, and connect with qualified counsellors — all from the comfort of their homes.
               </p>
-            </div>
+            </FadeIn>
 
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+            <FadeIn direction="right" className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 bg-[#1a3a6b] rounded-lg flex items-center justify-center">
                   <Globe className="w-5 h-5 text-white" />
@@ -92,7 +101,7 @@ export default function AboutPage() {
               <p className="text-gray-600 text-sm leading-relaxed border-l-4 border-[#c07a2a] pl-4 italic">
                 To create a single digital platform that connects students, institutions, and administration for learning, interaction, counselling, and overall development.
               </p>
-            </div>
+            </FadeIn>
           </div>
         </div>
       </section>
@@ -100,33 +109,37 @@ export default function AboutPage() {
       {/* NEED FOR THE PORTAL */}
       <section className="py-14 px-4 bg-white">
         <div className="max-w-5xl mx-auto">
-          <span className="text-[#c07a2a] font-semibold text-xs uppercase tracking-widest">Why This Portal</span>
-          <div className="text-left">
-            <h2 className="block w-fit bg-[#424242] text-white text-base md:text-lg lg:text-xl font-bold uppercase tracking-wide mt-2 mb-8 px-6 py-2.5 rounded-lg shadow-md border-b-4 border-[#c07a2a]" style={{ fontFamily: "'Noto Sans', sans-serif" }}>Need For The <em className="italic">Portal</em></h2>
-          </div>
+          <FadeIn>
+            <span className="text-[#c07a2a] font-semibold text-xs uppercase tracking-widest">Why This Portal</span>
+            <div className="text-left">
+              <h2 className="block w-fit bg-[#424242] text-white text-base md:text-lg lg:text-xl font-bold uppercase tracking-wide mt-2 mb-8 px-6 py-2.5 rounded-lg shadow-md border-b-4 border-[#c07a2a]" style={{ fontFamily: "'Noto Sans', sans-serif" }}>Need For The <em className="italic">Portal</em></h2>
+            </div>
 
-          <p className="text-gray-700 text-sm sm:text-base leading-relaxed mb-4 max-w-3xl">
-            At present, there is no single system where all students and institutions are connected. Schools and colleges work separately, and students often do not know where to go for help, guidance, or opportunities.
-          </p>
-          <p className="text-gray-600 text-sm leading-relaxed mb-8 max-w-3xl">
-            Because of this, many students are not able to get the right support at the right time. Some key issues observed are:
-          </p>
+            <p className="text-gray-700 text-sm sm:text-base leading-relaxed mb-4 max-w-3xl">
+              At present, there is no single system where all students and institutions are connected. Schools and colleges work separately, and students often do not know where to go for help, guidance, or opportunities.
+            </p>
+            <p className="text-gray-600 text-sm leading-relaxed mb-8 max-w-3xl">
+              Because of this, many students are not able to get the right support at the right time. Some key issues observed are:
+            </p>
+          </FadeIn>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {keyIssues.map((issue) => (
-              <div key={issue.text} className="bg-gray-50 rounded-xl p-5 border border-gray-100 flex items-start gap-3 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
-                <div className="w-10 h-10 rounded-lg bg-red-50 text-red-500 flex items-center justify-center shrink-0">
-                  {issue.icon}
-                </div>
-                <p className="text-gray-700 text-sm leading-relaxed font-medium">{issue.text}</p>
-              </div>
+              <StaggerItem key={issue.text}>
+                <MotionCard className="bg-gray-50 rounded-xl p-5 border border-gray-100 flex items-start gap-3 hover:shadow-md transition-shadow duration-300 h-full">
+                  <div className="w-10 h-10 rounded-lg bg-red-50 text-red-500 flex items-center justify-center shrink-0">
+                    {issue.icon}
+                  </div>
+                  <p className="text-gray-700 text-sm leading-relaxed font-medium">{issue.text}</p>
+                </MotionCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
       {/* PURPOSE */}
-      <section className="py-14 px-4" style={{ background: 'linear-gradient(to bottom, #fff5e6, #ffffff, #eaf6ea)' }}>
+      <FadeIn as="section" className="py-14 px-4" style={{ background: 'linear-gradient(to bottom, #fff5e6, #ffffff, #eaf6ea)' }}>
         <div className="max-w-5xl mx-auto text-center">
           <span className="text-[#c07a2a] font-semibold text-xs uppercase tracking-widest">Our Mission</span>
           <div className="flex justify-center">
@@ -149,32 +162,36 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
-      </section>
+      </FadeIn>
 
       {/* TARGET USERS */}
       <section className="py-14 px-4 bg-white">
         <div className="max-w-5xl mx-auto">
-          <span className="text-[#c07a2a] font-semibold text-xs uppercase tracking-widest">Who Benefits</span>
-          <div className="text-left">
-            <h2 className="block w-fit bg-[#424242] text-white text-base md:text-lg lg:text-xl font-bold uppercase tracking-wide mt-2 mb-8 px-6 py-2.5 rounded-lg shadow-md border-b-4 border-[#c07a2a]" style={{ fontFamily: "'Noto Sans', sans-serif" }}>Target <em className="italic">Users</em></h2>
-          </div>
+          <FadeIn>
+            <span className="text-[#c07a2a] font-semibold text-xs uppercase tracking-widest">Who Benefits</span>
+            <div className="text-left">
+              <h2 className="block w-fit bg-[#424242] text-white text-base md:text-lg lg:text-xl font-bold uppercase tracking-wide mt-2 mb-8 px-6 py-2.5 rounded-lg shadow-md border-b-4 border-[#c07a2a]" style={{ fontFamily: "'Noto Sans', sans-serif" }}>Target <em className="italic">Users</em></h2>
+            </div>
+          </FadeIn>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {targetUsers.map((user) => (
-              <div key={user.label} className="bg-gray-50 rounded-2xl border border-gray-100 p-6 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
-                <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm mb-4">
-                  {user.icon}
-                </div>
-                <h3 className="font-bold text-[#1a2e4a] text-sm mb-2">{user.label}</h3>
-                <p className="text-gray-500 text-xs leading-relaxed">{user.desc}</p>
-              </div>
+              <StaggerItem key={user.label}>
+                <MotionCard className="bg-gray-50 rounded-2xl border border-gray-100 p-6 hover:shadow-md transition-shadow duration-300 h-full">
+                  <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm mb-4">
+                    {user.icon}
+                  </div>
+                  <h3 className="font-bold text-[#1a2e4a] text-sm mb-2">{user.label}</h3>
+                  <p className="text-gray-500 text-xs leading-relaxed">{user.desc}</p>
+                </MotionCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="py-14 px-4" style={{ background: 'linear-gradient(to right, #fff5e6, #ffffff, #eaf6ea)' }}>
+      <FadeIn as="section" className="py-14 px-4" style={{ background: 'linear-gradient(to right, #fff5e6, #ffffff, #eaf6ea)' }}>
         <div className="max-w-4xl mx-auto text-center">
           <div className="flex justify-center">
             <h2 className="block w-fit bg-[#424242] text-white text-base md:text-lg lg:text-xl font-bold uppercase tracking-wide mb-6 px-6 py-2.5 rounded-lg shadow-md border-b-4 border-[#c07a2a]" style={{ fontFamily: "'Noto Sans', sans-serif" }}>Be Part Of The <em className="italic">Change</em></h2>
@@ -183,24 +200,24 @@ export default function AboutPage() {
             Join us in building a connected, supportive ecosystem for the youth of Anantnag. Whether you are a student, parent, teacher, or alumni — this portal is for you.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
+            <MotionButton
               href="/services"
-              className="w-full sm:w-auto bg-[#1a2e4a] hover:bg-[#2d5fa6] text-white py-3 px-8 rounded-xl font-semibold text-sm transition-colors"
+              className="w-full sm:w-auto bg-[#1a2e4a] hover:bg-[#2d5fa6] text-white py-3 px-8 rounded-xl font-semibold text-sm transition-colors inline-block"
             >
               Explore Our Services
-            </Link>
-            <Link
+            </MotionButton>
+            <MotionButton
               href="/contact"
-              className="w-full sm:w-auto bg-white border-2 border-[#1a2e4a] text-[#1a2e4a] hover:bg-[#1a2e4a] hover:text-white py-3 px-8 rounded-xl font-semibold text-sm transition-colors"
+              className="w-full sm:w-auto bg-white border-2 border-[#1a2e4a] text-[#1a2e4a] hover:bg-[#1a2e4a] hover:text-white py-3 px-8 rounded-xl font-semibold text-sm transition-colors inline-block"
             >
               Get In Touch
-            </Link>
+            </MotionButton>
           </div>
         </div>
-      </section>
+      </FadeIn>
 
       {/* FOOTER */}
-      <footer className="bg-[#1a3a6b] text-white border-t border-blue-800">
+      <FadeIn as="footer" amount={0.05} className="bg-[#1a3a6b] text-white border-t border-blue-800">
         <div className="max-w-7xl mx-auto px-4 py-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
             <div>
@@ -259,7 +276,7 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
-      </footer>
+      </FadeIn>
     </div>
   );
 }

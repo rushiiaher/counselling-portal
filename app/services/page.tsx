@@ -2,8 +2,13 @@
 
 import Link from 'next/link';
 import { useState, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import SiteNavbar from '@/components/layout/SiteNavbar';
 import BookAppointmentModal from '@/components/shared/BookAppointmentModal';
+import FadeIn from '@/components/animations/FadeIn';
+import { StaggerContainer, StaggerItem } from '@/components/animations/Stagger';
+import MotionButton from '@/components/animations/MotionButton';
+import ParallaxLayer from '@/components/animations/ParallaxLayer';
 import { ChevronRight, ArrowRight, Building2, MapPin, Phone, Mail, Clock, CalendarDays, ShieldCheck } from 'lucide-react';
 
 const services = [
@@ -207,15 +212,17 @@ export default function ServicesPage() {
       <SiteNavbar onBookClick={() => setBookingOpen(true)} />
 
       {/* HERO BANNER */}
-      <section className="relative overflow-hidden">
-        <img
-          src="/home.jpg"
-          alt="Counselling Services"
-          className="w-full h-80 object-cover object-top"
-        />
+      <section className="relative overflow-hidden h-80">
+        <ParallaxLayer className="absolute inset-0" strength={30}>
+          <img
+            src="/home.jpg"
+            alt="Counselling Services"
+            className="w-full h-full object-cover object-top scale-110"
+          />
+        </ParallaxLayer>
         <div className="absolute inset-0 bg-[#1a3a6b]/65" />
         <div className="absolute inset-0 flex items-center">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <FadeIn className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
             <div className="flex items-center gap-2 text-blue-200 text-sm mb-4">
               <Link href="/" className="hover:text-white transition-colors">Home</Link>
               <span>/</span>
@@ -225,14 +232,14 @@ export default function ServicesPage() {
             <p className="text-blue-100 text-base md:text-lg max-w-2xl leading-relaxed">
               Comprehensive, free, and professional counselling services designed to support every individual at every stage of life.
             </p>
-          </div>
+          </FadeIn>
         </div>
       </section>
 
       {/* SERVICES IMAGE GRID */}
       <section className="bg-gradient-to-b from-[#fff5e6] via-white to-[#eaf6ea] py-16 px-4">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
+          <FadeIn className="text-center mb-12">
             <span className="text-[#c07a2a] font-semibold text-xs uppercase tracking-widest">Our Services</span>
             <div className="text-center">
               <h2 className="inline-block bg-[#424242] text-white text-base md:text-lg lg:text-xl font-bold uppercase tracking-wide mt-2 mb-3 px-6 py-2.5 rounded-lg shadow-md border-b-4 border-[#c07a2a]" style={{ fontFamily: "'Noto Sans', sans-serif" }}>Counselling Services <em className="italic">We Offer</em></h2>
@@ -240,11 +247,11 @@ export default function ServicesPage() {
             <p className="text-gray-600 max-w-3xl mx-auto leading-relaxed text-sm md:text-base">
               We offer a team of the most trusted and experienced psychologists, best therapists, certified counsellors, and mental health professionals to take care of your mind and well-being. Click on any service below to learn more.
             </p>
-          </div>
+          </FadeIn>
 
-          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+          <StaggerContainer className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4" staggerDelay={0.08}>
             {services.map((service) => (
-              <div
+              <StaggerItem
                 key={service.title}
                 onClick={() => handleServiceClick(service.title)}
                 className={`group relative overflow-hidden rounded-xl cursor-pointer shadow-md hover:shadow-2xl transition-all duration-300 border-t-4 border-[#1a3a6b] ${activeService === service.title ? 'ring-4 ring-[#c07a2a] ring-offset-2' : ''}`}
@@ -269,34 +276,43 @@ export default function ServicesPage() {
                     Click to Explore <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
       {/* SERVICE DETAIL PANEL — shown on click, reference design */}
+      <AnimatePresence>
       {selected && (
-        <section ref={detailRef} className="bg-gray-50 py-16 px-4 border-t-4 border-[#1a2e4a]">
-          <div className="max-w-7xl mx-auto">
+        <motion.section
+          ref={detailRef}
+          initial={{ height: 0, opacity: 0 }}
+          animate={{ height: 'auto', opacity: 1 }}
+          exit={{ height: 0, opacity: 0 }}
+          transition={{ duration: 0.4, ease: 'easeInOut' }}
+          className="bg-gray-50 px-4 border-t-4 border-[#1a2e4a] overflow-hidden"
+        >
+          <div className="max-w-7xl mx-auto py-16">
             {/* Close button */}
-            <div className="flex justify-between items-center mb-10">
+            <FadeIn className="flex justify-between items-center mb-10">
               <div>
                 <h2 className="text-2xl md:text-3xl font-bold text-gray-900 leading-snug" style={{ fontFamily: 'Georgia, serif' }}>{selected.heading}</h2>
                 <div className="w-16 h-0.5 bg-[#c07a2a] mt-2 rounded-full" />
               </div>
-              <button
+              <MotionButton
                 onClick={() => setActiveService(null)}
                 className="text-gray-400 hover:text-gray-700 transition-colors text-sm flex items-center gap-1 border border-gray-200 px-3 py-1.5 rounded-lg"
+                lift={false}
               >
                 ✕ Close
-              </button>
-            </div>
+              </MotionButton>
+            </FadeIn>
 
             {/* Main content — left text, right image */}
             <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-6 lg:gap-10 items-start">
               {/* LEFT — text */}
-              <div>
+              <FadeIn direction="left">
                 <p className="text-gray-700 leading-relaxed mb-5 text-[15px]">{selected.para1}</p>
                 <p
                   className="text-gray-700 leading-relaxed mb-5 text-[15px]"
@@ -306,14 +322,14 @@ export default function ServicesPage() {
 
                 {/* Key highlights */}
                 <h3 className="text-base font-bold text-gray-900 mb-4">Key Highlights</h3>
-                <ul className="space-y-2 mb-8">
+                <StaggerContainer as="section" className="space-y-2 mb-8" staggerDelay={0.05}>
                   {selected.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-2 text-sm text-gray-700">
+                    <StaggerItem key={h} className="flex items-start gap-2 text-sm text-gray-700">
                       <span className="w-5 h-5 bg-blue-100 text-[#1a2e4a] rounded-full flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
                       {h}
-                    </li>
+                    </StaggerItem>
                   ))}
-                </ul>
+                </StaggerContainer>
 
                 {/* Meta info */}
                 <div className="flex flex-wrap gap-3 mb-8">
@@ -331,49 +347,49 @@ export default function ServicesPage() {
                   </div>
                 </div>
 
-                <button
+                <MotionButton
                   onClick={() => setBookingOpen(true)}
                   className="inline-flex items-center gap-2 bg-[#1a2e4a] hover:bg-[#2d5fa6] text-white px-7 py-3.5 rounded-lg font-semibold text-sm transition-colors shadow-md"
                 >
                   <CalendarDays className="w-4 h-4" /> Book Free Appointment
-                </button>
-              </div>
+                </MotionButton>
+              </FadeIn>
 
               {/* RIGHT — image */}
-              <div className="rounded-2xl overflow-hidden shadow-lg max-w-xs sm:max-w-none mx-auto w-full">
+              <FadeIn direction="right" className="rounded-2xl overflow-hidden shadow-lg max-w-xs sm:max-w-none mx-auto w-full">
                 <img
                   src={selected.detailImg}
                   alt={selected.title}
                   className={`w-full h-56 sm:h-64 lg:h-80 object-cover ${'detailImgPos' in selected ? (selected as any).detailImgPos : 'object-center'}`}
                 />
-              </div>
+              </FadeIn>
             </div>
           </div>
-        </section>
+        </motion.section>
       )}
-
+      </AnimatePresence>
 
 
       {/* CTA SECTION */}
-      <section className="bg-linear-to-r from-[#fff5e6] via-white to-[#eaf6ea] py-16 px-4 border-t border-orange-100">
+      <FadeIn as="section" className="bg-linear-to-r from-[#fff5e6] via-white to-[#eaf6ea] py-16 px-4 border-t border-orange-100">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="inline-block bg-[#424242] text-white text-base md:text-lg lg:text-xl font-bold uppercase tracking-wide mb-4 px-6 py-2.5 rounded-lg shadow-md border-b-4 border-[#c07a2a]" style={{ fontFamily: "'Noto Sans', sans-serif" }}>Ready to Take <em className="italic">the First Step?</em></h2>
           <p className="text-gray-600 mb-8 leading-relaxed">
             All our services are completely free for district residents. Book your appointment today and take the first step towards a better tomorrow.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button onClick={() => setBookingOpen(true)} className="inline-flex items-center justify-center gap-2 bg-[#1a2e4a] text-white px-8 py-3.5 rounded-lg font-semibold hover:bg-[#2d5fa6] transition-colors shadow-md">
+            <MotionButton onClick={() => setBookingOpen(true)} className="inline-flex items-center justify-center gap-2 bg-[#1a2e4a] text-white px-8 py-3.5 rounded-lg font-semibold hover:bg-[#2d5fa6] transition-colors shadow-md">
               <CalendarDays className="w-4 h-4" /> Book Free Appointment
-            </button>
-            <Link href="/counselors" className="border-2 border-[#1a2e4a] text-[#1a2e4a] px-8 py-3.5 rounded-lg font-semibold hover:bg-[#1a2e4a] hover:text-white transition-colors">
+            </MotionButton>
+            <MotionButton href="/counselors" className="border-2 border-[#1a2e4a] text-[#1a2e4a] px-8 py-3.5 rounded-lg font-semibold hover:bg-[#1a2e4a] hover:text-white transition-colors inline-block">
               Meet Our Counsellors →
-            </Link>
+            </MotionButton>
           </div>
         </div>
-      </section>
+      </FadeIn>
 
       {/* FOOTER */}
-      <footer className="bg-[#1a3a6b] text-white border-t border-blue-800">
+      <FadeIn as="footer" amount={0.05} className="bg-[#1a3a6b] text-white border-t border-blue-800">
         <div className="max-w-7xl mx-auto px-4 py-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
             <div>
@@ -423,7 +439,7 @@ export default function ServicesPage() {
             </div>
           </div>
         </div>
-      </footer>
+      </FadeIn>
     </div>
   );
 }

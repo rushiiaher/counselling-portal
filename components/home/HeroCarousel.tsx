@@ -1,8 +1,10 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import { motion } from 'framer-motion';
 import BookAppointmentModal from '@/components/shared/BookAppointmentModal';
+import MotionButton from '@/components/animations/MotionButton';
+import AnimatedCounter from '@/components/animations/AnimatedCounter';
 
 const districtStats = [
   { label: 'Certified Counsellors', value: '150+' },
@@ -79,16 +81,32 @@ export default function HeroCarousel() {
 
 
         {/* District Stats Bar — desktop only (overlaid on image) */}
-        <div className={`hidden sm:block absolute bottom-0 left-0 right-0 z-20 bg-black/40 backdrop-blur-sm transition-opacity duration-500 ${slides[current].hideStats ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-4 divide-x divide-white/20">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: slides[current].hideStats ? 0 : 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.5, ease: 'easeOut' }}
+          className={`hidden sm:block absolute bottom-0 left-0 right-0 z-20 bg-black/40 backdrop-blur-sm ${slides[current].hideStats ? 'pointer-events-none' : ''}`}
+        >
+          <motion.div
+            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-4 divide-x divide-white/20"
+            variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
+            initial="hidden"
+            animate="visible"
+          >
             {districtStats.map((stat) => (
-              <div key={stat.label} className="px-6 py-4 text-left">
-                <p className="text-white text-3xl font-bold leading-tight">{stat.value}</p>
+              <motion.div
+                key={stat.label}
+                className="px-6 py-4 text-left"
+                variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }}
+              >
+                <p className="text-white text-3xl font-bold leading-tight">
+                  <AnimatedCounter value={stat.value} />
+                </p>
                 <p className="text-white/80 text-sm font-medium uppercase tracking-wide leading-tight mt-0.5">{stat.label}</p>
-              </div>
+              </motion.div>
             ))}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* Dot indicators */}
         <div className="absolute bottom-3 sm:bottom-24 left-1/2 -translate-x-1/2 flex gap-2 z-20">
@@ -118,20 +136,25 @@ export default function HeroCarousel() {
 
 
 {/* BUTTONS BELOW IMAGE */}
-      <div className="bg-white py-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 px-4 sm:px-0 border-b border-gray-100">
-        <button
+      <motion.div
+        className="bg-white py-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 px-4 sm:px-0 border-b border-gray-100"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.25, ease: 'easeOut' }}
+      >
+        <MotionButton
           onClick={() => setBookingOpen(true)}
           className="bg-[#1a3a6b] hover:bg-[#2563eb] text-white font-semibold py-3 px-8 rounded-md text-base transition-colors w-full sm:w-auto"
         >
           Book an Appointment
-        </button>
-        <Link
+        </MotionButton>
+        <MotionButton
           href="/assessments"
-          className="bg-[#c07a2a] hover:bg-[#a8651f] text-white font-semibold py-3 px-8 rounded-md text-base transition-colors text-center w-full sm:w-auto"
+          className="bg-[#c07a2a] hover:bg-[#a8651f] text-white font-semibold py-3 px-8 rounded-md text-base transition-colors text-center w-full sm:w-auto inline-block"
         >
           Free Self Assessments
-        </Link>
-      </div>
+        </MotionButton>
+      </motion.div>
     </div>
   );
 }
